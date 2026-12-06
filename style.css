@@ -294,17 +294,33 @@ dialog[open]::backdrop { animation: fade 0.18s ease-out; }
 .btn.ghost { border-color: var(--line); background: transparent; color: var(--ink-2); }
 .btn.ghost:hover { border-color: var(--accent-mid); color: var(--ink); }
 
+/*プライバシーポリシー関連*/
+.page-hero { padding: 40px 0 32px; }
+.backlink {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; margin-bottom: 16px; padding: 0 16px 0 8px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink-2); font-size: 14px; font-weight: 700; text-decoration: none;
+}
+
+/*各ポリシーページ関連*/
+.doc { max-width: 720px; padding-bottom: 8px; overflow-wrap: anywhere; }
+.doc .lang-sep {
+  margin: 48px 0 0; padding: 8px 16px; border-radius: 999px;
+  background: var(--accent-tint); color: var(--accent-strong);
+  font-size: 13px; font-weight: 700; text-align: center;
+}
+.doc section:first-child .lang-sep { margin-top: 0; }
+.doc h2 { margin: 40px 0 8px; font-size: 18px; font-weight: 900; line-height: 1.5; }
+.doc h2.doc-title { margin-top: 32px; font-size: 24px; }
+.doc p { margin: 0 0 16px; color: var(--ink-2); }
+.doc ul { display: grid; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.doc li { position: relative; padding-left: 24px; color: var(--ink-2); }
+.doc li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-mid); }
+.doc a { color: var(--accent-strong); }
+
 @media (max-width: 560px) {
   .hero { padding-top: 40px; }
-
-  /*プライバシーポリシー関連*/
-  .page-hero { padding: 40px 0 32px; }
-  .backlink {
-    display: inline-flex; align-items: center; gap: 8px;
-    height: 40px; margin-bottom: 16px; padding: 0 16px 0 8px;
-    border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
-    color: var(--ink-2); font-size: 14px; font-weight: 700; text-decoration: none;
-  }
   .backlink:hover { border-color: var(--accent-mid); color: var(--ink); }
   .backlink .ico { width: 24px; height: 24px; }
   .page-title { margin: 0 0 8px; font-size: clamp(32px, 7vw, 48px); line-height: 1.3; font-weight: 900; }
