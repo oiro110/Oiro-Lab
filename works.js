@@ -51,7 +51,7 @@
       ],
       links: [
         { label: "Google Playで見る", url: "https://play.google.com/store/apps/details?id=com.made_by_oro.s_tomoshibisort", kind: "store" },
-        { label: "プライバシーポリシー", url: "https://doc-hosting.flycricket.io/tomoshibiso-to-puraibashi-porishi/794d4cb9-7839-4416-8865-c4d131269dcd/privacy", kind: "privacy" }
+        { label: "プライバシーポリシー", url: "privacy/Tomoshibi-Sort-Privacy-Policy.html", kind: "privacy" }
       ],
       history: [
         { date: "2026-11-21", text: "製品版をリリース" },
@@ -144,7 +144,7 @@
       ],
       links: [
         { label: "Google Playで見る", url: "https://play.google.com/store/apps/details?id=com.made_by_oiro_03_timer", kind: "store" },
-        { label: "プライバシーポリシー", url: "https://doc-hosting.flycricket.io/xue-xi-yong-taima-xiao-yin-ji-neng-fu-ki-privacy-policy/6045b33d-c3da-46c1-94e0-f3a6d1d86b5a/privacy", kind: "privacy" }
+        { label: "プライバシーポリシー", url: "privacy/Study-Timer-Privacy-Policy.html", kind: "privacy" }
       ],
       history: [
         { date: "2026-09-07", text: "タイマーの進捗バーを追加、edge-to-edgeへの対応方法を変更" },
@@ -187,7 +187,7 @@
       ],
       links: [
         { label: "Google Playで見る", url: "https://play.google.com/store/apps/details?id=made_by_oiro.re.a02_rerecalculatormax_for_oiro", kind: "store" },
-        { label: "プライバシーポリシー", url: "https://doc-hosting.flycricket.io/jin-rong-xi-dian-zhuo-privacy-policy/bd1f841b-c7cb-4785-8d4e-5a456457a181/privacy", kind: "privacy" }
+        { label: "プライバシーポリシー", url: "privacy/Financial-Calculator-Privacy-Policy.html", kind: "privacy" }
       ],
       history: [
         { date: "2026-09-09", text: "サイドバーの不具合を修正" },
