@@ -55,7 +55,7 @@
     return s;
   }
   function safeUrl(u) {
-    return typeof u === "string" && /^https?:\/\//i.test(u) ? u : "";
+    return typeof u === "string" && /^(https?:\/\/|(?![a-z][a-z0-9+.\-]*:)(?!\/\/)[^\s]+$)/i.test(u) ? u : "";
   }
   /*Google Playの画像URLにはサイズ指定を付ける*/
   function sized(u, spec) {
@@ -359,8 +359,10 @@
       links.forEach(function (l, i) {
         var a = el("a", "btn " + (i === 0 ? "primary" : "ghost"));
         a.href = l.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
+        if (/^https?:\/\//i.test(l.url)) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
         a.appendChild(document.createTextNode(l.label));
         a.appendChild(icon(i === 0 ? "external" : l.kind === "privacy" ? "shield" : "external"));
         actions.appendChild(a);
