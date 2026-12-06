@@ -55,7 +55,9 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function safeUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u) ? u : ""; }
+  function safeUrl(u) {
+    return typeof u === "string" && /^(https?:\/\/|(?![a-z][a-z0-9+.\-]*:)(?!\/\/)[^\s]+$)/i.test(u) ? u : "";
+  }
   function sized(u, spec) {
     return /googleusercontent\.com\//.test(u) && u.indexOf("=") < 0 ? u + "=" + spec : u;
   }
@@ -95,8 +97,10 @@
 
     var a = el("a", "item");
     a.href = link.url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
+    if (/^https?:\/\//i.test(link.url)) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
     a.appendChild(thumb(w));
 
     var body = el("span", "body");
