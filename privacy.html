@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プライバシーポリシー一覧 | Oiro Lab</title>
+  <meta name="description" content="Oiro Labのアプリごとのプライバシーポリシーへのリンク一覧です。">
+  <meta name="theme-color" content="#3b3b3b">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero page-hero">
+  <div class="deco" aria-hidden="true"><span class="c1"></span><span class="c3"></span></div>
+  <div class="wrap">
+    <a class="backlink" href="index.html">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15 6l-6 6 6 6"/></svg></span>
+      Oiro Lab
+    </a>
+    <h1 class="page-title">プライバシーポリシー</h1>
+    <p class="lead">アプリごとのプライバシーポリシーへのリンクです。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="plist" class="grid"></div>
+  <noscript><p class="empty">このページの表示にはJavaScriptが必要です。</p></noscript>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="サイト内リンク">
+      <a href="index.html">トップへ戻る</a>
+    </nav>
+    <small>&copy; <span id="year">2026</span> Oiro Lab</small>
+  </div>
+</footer>
+
+<script src="works.js"></script>
+<script>
+(function () {
+  "use strict";
+  var works = Array.isArray(window.OIRO_WORKS) ? window.OIRO_WORKS : [];
+  var root = document.getElementById("plist");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function safeUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u) ? u : ""; }
+  function sized(u, spec) {
+    return /googleusercontent\.com\//.test(u) && u.indexOf("=") < 0 ? u + "=" + spec : u;
+  }
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>';
+  var SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l8 3v5.5c0 4.7-3.2 8-8 9.5-4.8-1.5-8-4.8-8-9.5V6l8-3z"/></svg>';
+
+  function thumb(w) {
+    var t = el("span", "thumb");
+    function fallback() {
+      t.textContent = "";
+      t.classList.add("is-tile");
+      var i = el("span", "ico");
+      i.setAttribute("aria-hidden", "true");
+      i.innerHTML = SHIELD;
+      t.appendChild(i);
+    }
+    if (safeUrl(w.icon)) {
+      var img = new Image();
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.onerror = fallback;
+      img.src = sized(w.icon, "s160");
+      t.appendChild(img);
+    } else {
+      fallback();
+    }
+    return t;
+  }
+
+  var count = 0;
+  works.forEach(function (w) {
+    var link = (w.links || []).filter(function (l) { return l.kind === "privacy" && safeUrl(l.url); })[0];
+    if (!link) return;
+    count += 1;
+
+    var a = el("a", "item");
+    a.href = link.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.appendChild(thumb(w));
+
+    var body = el("span", "body");
+    body.appendChild(el("span", "name", w.name));
+    body.appendChild(el("span", "sum", "プライバシーポリシーを開く"));
+    a.appendChild(body);
+
+    var go = el("span", "ico go");
+    go.setAttribute("aria-hidden", "true");
+    go.innerHTML = ARROW;
+    a.appendChild(go);
+    root.appendChild(a);
+  });
+
+  if (!count) {
+    root.className = "";
+    var e = el("div", "empty");
+    e.appendChild(el("p", null, "掲載されているプライバシーポリシーはまだありません。"));
+    root.appendChild(e);
+  }
+
+  var y = document.getElementById("year");
+  if (y) y.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
