@@ -95,7 +95,7 @@
       ],
       links: [
         { label: "Google Playで見る", url: "https://play.google.com/store/apps/details?id=com.made_by_oiro_04_bank_and_card_management", kind: "store" },
-        { label: "プライバシーポリシー", url: "https://doc-hosting.flycricket.io/yin-xing-kou-zuo-ka-doguan-li-apuri-puraibashi-porishi/08bf8736-e65f-423c-a7b3-0231976238b5/privacy", kind: "privacy" }
+        { label: "プライバシーポリシー", url: "privacy/Bank-and-Card-Management-Privacy-Policy.html", kind: "privacy" }
       ],
       history: [
         { date: "2026-10-25", text: "浜辺テーマ時の表示モードを調整、起動時のモード関連の不具合を修正" },
